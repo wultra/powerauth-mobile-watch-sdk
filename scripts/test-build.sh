@@ -22,9 +22,7 @@ function USAGE
     echo ""
     echo "build-method is:"
     echo ""
-    echo "  lint                Use 'pod lib lint' to test build."
     echo "  script              Use custom scripts for test build."
-    echo "  all                 Run all methods to test the build."
     echo ""
     echo "options are:"
     echo "    -v0               turn off all prints to stdout"
@@ -35,10 +33,8 @@ function USAGE
     exit $1
 }
 
-POD_VERBOSE=
 SCRIPT_VERBOSE=
 
-DO_LINT=0
 DO_SCRIPT=0
 
 ###############################################################################
@@ -54,17 +50,9 @@ do
         -v*)
             SET_VERBOSE_LEVEL_FROM_SWITCH $opt
             SCRIPT_VERBOSE=$VERBOSE_FOR_SCRIPT
-            POD_VERBOSE=$VERBOSE_VARIANT3
             ;;
         script)
             DO_SCRIPT=1
-            ;;
-        lint)
-            DO_LINT=1
-            ;;
-        all)
-            DO_SCRIPT=1
-            DO_LINT=1
             ;;
         *)
             VALIDATE_AND_SET_VERSION_STRING $opt
@@ -73,9 +61,7 @@ do
     shift
 done
 
-[[ x$DO_LINT$DO_SCRIPT == x00 ]] && FAILURE "Please specify build mode: lint, script or all."
-
-REQUIRE_COMMAND pod
+[[ x$DO_SCRIPT == x0 ]] && FAILURE "Please specify build mode: script."
 
 # -----------------------------------------------------------------------------
 # Run builds....
@@ -94,14 +80,6 @@ if [ x$DO_SCRIPT == x1 ]; then
     LOG "Validating build for Apple platforms (script mode)..."
     LOG_LINE
     "${TOP}/watchos-build-sdk.sh" $SCRIPT_VERBOSE
-fi
-
-if [ x$DO_LINT = x1 ]; then
-    LOG_LINE -a
-    LOG "Validating build for Apple platforms (lint mode)..."
-    LOG_LINE
-
-    pod $POD_VERBOSE lib lint PowerAuth2ForWatch.podspec
 fi
 
 ####
