@@ -143,7 +143,7 @@ function PROMPT_YES_FOR_CONTINUE
 # tool on the system.
 #
 # Parameters:
-# - $1 - tool to test (for example fastlane, pod, etc...)
+# - $1 - tool to test (for example fastlane, xcodebuild, etc...)
 # -----------------------------------------------------------------------------
 function REQUIRE_COMMAND
 {
@@ -162,7 +162,7 @@ function REQUIRE_COMMAND
 # variable: TOOL_PATH=$(REQUIRE_COMMAND_PATH tool)
 #
 # Parameters:
-# - $1 - tool to test (for example fastlane, pod, etc...)
+# - $1 - tool to test (for example fastlane, xcodebuild, etc...)
 # -----------------------------------------------------------------------------
 function REQUIRE_COMMAND_PATH
 {

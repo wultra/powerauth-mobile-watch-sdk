@@ -6,7 +6,7 @@ set +v
 # PowerAuth2ForWatch build
 #
 # The main purpose of this script is build and prepare files hierarchy for 
-# cocoapod library distribution. The result of the build process is a xcframework 
+# library distribution. The result of the build process is a xcframework 
 # with all supported platforms and architectures.
 #
 # Script is using following folders (if not changed):

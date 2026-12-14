@@ -42,7 +42,6 @@ function USAGE
 
 ###############################################################################
 # Config
-PODSPEC="PowerAuth2ForWatch.podspec"
 INFO_PLIST="Sources/PowerAuth2ForWatch/Info.plist"
 
 DEV_BRANCH="develop"
@@ -51,7 +50,6 @@ GIT_VALIDATE_DEVELOPMENT_BRANCH=1
 GIT_SKIP_TAGS=0
 GIT_ONLY_TAGS=0
 SCRIPT_VERBOSE=
-POD_VERBOSE=
 
 # -----------------------------------------------------------------------------
 # Validate whether git branch is 'develop'
@@ -98,11 +96,9 @@ function PREPARE_VERSIONING_FILES
 {
     PUSH_DIR "${SRC_ROOT}"
     ####
-    LOG "----- Generating ${PODSPEC}..."
-    sed -e "s/%DEPLOY_VERSION%/$VERSION/g" "${TOP}/templates/${PODSPEC}" > "$SRC_ROOT/${PODSPEC}"
     LOG "----- Generating ${INFO_PLIST}..."
     sed -e "s/%DEPLOY_VERSION%/$VERSION/g" "${TOP}/templates/PA2Watch-Info.plist" > "$SRC_ROOT/${INFO_PLIST}"
-    git add ${PODSPEC} ${INFO_PLIST}
+    git add ${INFO_PLIST}
 
     local TAG_MESSAGE="Version $VERSION"
 
@@ -147,29 +143,7 @@ function PUSH_VERSIONING_FILES
 # -----------------------------------------------------------------------------
 function VALIDATE_BEFORE_PUBLISH
 {
-    "${TOP}/test-build.sh" $SCRIPT_VERBOSE lint
-}
-
-# -----------------------------------------------------------------------------
-# Deploys recently tagged version to repositories
-# -----------------------------------------------------------------------------
-function DEPLOY_BUILD
-{
-    PUSH_DIR "${SRC_ROOT}"
-    ####
-    
-    LOG_LINE
-    LOG "Going to publish ${PODSPEC} to CocoaPods. In case of failure"
-    LOG "then please try to run the publishing manually: "
-    LOG ""
-    LOG "   pod trunk push ${PODSPEC}"
-    LOG ""
-    LOG_LINE
-
-    LOG "----- Publishing ${PODSPEC} to CocoaPods..."
-    pod $POD_VERBOSE trunk push ${PODSPEC}
-    ####
-    POP_DIR
+    "${TOP}/test-build.sh" $SCRIPT_VERBOSE script
 }
 
 
@@ -186,7 +160,6 @@ do
         -v*)
             SET_VERBOSE_LEVEL_FROM_SWITCH $opt
             SCRIPT_VERBOSE=$opt
-            POD_VERBOSE=$VERBOSE_VARIANT3
             ;;
         --any-branch)
             GIT_VALIDATE_DEVELOPMENT_BRANCH=0
@@ -221,6 +194,5 @@ esac
 VALIDATE_GIT_STATUS
 VALIDATE_BEFORE_PUBLISH
 PUSH_VERSIONING_FILES
-DEPLOY_BUILD
 
 EXIT_SUCCESS -l
